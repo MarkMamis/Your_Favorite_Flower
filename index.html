@@ -150,6 +150,7 @@ I know that you aren't ready to level things up.. but i want to ask you.. Will Y
   const introContent = document.querySelector('.intro-content');
   const messageCard = document.getElementById('message-card');
   const waitStatus = document.getElementById('wait-status');
+  const COUNTDOWN_SECONDS = 30;
 
   const showMusicFallback = () => {
     music.controls = true;
@@ -172,7 +173,7 @@ I know that you aren't ready to level things up.. but i want to ask you.. Will Y
       introContent.hidden = true;
       messageCard.hidden = false;
       waitStatus.hidden = false;
-      let secondsRemaining = 10;
+      let secondsRemaining = COUNTDOWN_SECONDS;
       const updateWaitStatus = () => {
         waitStatus.textContent = `Your flowers will bloom in ${secondsRemaining} seconds...`;
       };
@@ -185,7 +186,7 @@ I know that you aren't ready to level things up.. but i want to ask you.. Will Y
         window.clearInterval(countdown);
         intro.hidden = true;
         window.dispatchEvent(new Event('flower-reveal'));
-      }, 10000);
+      }, COUNTDOWN_SECONDS * 1000);
     }, 650);
   });
 
